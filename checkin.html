@@ -46,7 +46,7 @@ input[type=password]{text-transform:none;letter-spacing:4px}
   <section class="cartao" id="entrar">
     <h1>Check-in da equipe</h1>
     <p>Digite o PIN da equipe para verificar as passagens.</p>
-    <form id="form-pin"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><button class="btn" type="submit">Entrar</button></form>
+    <form id="form-pin"><label for="pin">PIN</label><input id="pin" type="password" autocomplete="off" autocapitalize="characters" required><button class="btn" type="submit">Entrar</button></form>
     <p class="erro" id="erro-pin" hidden></p>
   </section>
 
@@ -88,7 +88,7 @@ input[type=password]{text-transform:none;letter-spacing:4px}
   $('#form-pin').addEventListener('submit', e => {
     e.preventDefault();
     if (!URL_API) { mostraErro($('#erro-pin'), 'O site ainda não está ligado à planilha (config.js).'); return; }
-    entrar($('#pin').value.trim()).catch(err => mostraErro($('#erro-pin'), err.message));
+    entrar($('#pin').value.trim().toUpperCase()).catch(err => mostraErro($('#erro-pin'), err.message));
   });
   if (pin && URL_API) entrar(pin).catch(() => { pin = ''; });
 
