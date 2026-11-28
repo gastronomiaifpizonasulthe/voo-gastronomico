@@ -57,6 +57,8 @@
   } else {
     api({ acao: 'config' }).then(function (c) {
       if (c.erro) { fecharVendas('As vendas ainda não abriram. Volte em breve.'); return; }
+      if (c.valor) { $('#preco').textContent = brl(c.valor); $('#btn-valor').textContent = brl(c.valor); }
+      if (c.abertas === false) { $('#restantes').textContent = ''; fecharVendas('As inscrições estão fechadas no momento.'); return; }
       $('#restantes').textContent = c.restantes === 1 ? '1 lugar disponível' : c.restantes + ' lugares disponíveis';
       if (c.restantes <= 0) fecharVendas('As vagas esgotaram. Obrigado pelo interesse!');
     }).catch(function () {
