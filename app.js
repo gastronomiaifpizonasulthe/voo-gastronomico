@@ -99,7 +99,8 @@
     (function consulta() {
       api({ acao: 'status', codigo: codigo, email: email }).then(function (r) {
         if (r.erro) throw new Error(r.erro);
-        if (r.status === 'PAGO') { mostraPassagem(r); return; }
+        if (r.status === 'PAGO' && r.assento !== '' && r.assento != null) { mostraPassagem(r); return; }
+        if (r.status === 'PAGO') { mostraPago(r); timer = setTimeout(consulta, 30000); return; }
         if (r.status === 'AGUARDANDO PIX') { mostraPix(r); timer = setTimeout(consulta, 20000); return; }
         area.innerHTML = '';
         var p = document.createElement('div'); p.className = 'cartao-msg';
@@ -121,13 +122,14 @@
     area.innerHTML =
       '<div id="pix-box" class="pix">' +
       '<p class="rotulo">Reserva <span data-c></span> • aguardando PIX</p>' +
-      '<h3>Sua vaga está segura por 48 horas</h3>' +
-      '<p>Pague <b data-v></b> pelo QR Code ou pelo PIX copia e cola. O código da sua reserva já vai junto no PIX.</p>' +
+      '<h3>Pague o PIX para garantir sua vaga</h3>' +
+      '<p>Pague <b data-v></b> pelo QR Code ou pelo PIX copia e cola. O código da sua reserva já vai junto no PIX. Enviamos tudo também para o seu e-mail.</p>' +
+      '<p class="nota"><b>A confirmação do pagamento leva até 48 horas.</b></p>' +
       '<div class="pix-grid"><div class="qr" data-q></div><div>' +
       '<label for="copia">PIX copia e cola</label><textarea id="copia" readonly data-p></textarea>' +
       '<button type="button" class="btn" data-copiar>Copiar código</button>' +
       '<p class="aguardando"><span class="pulso"></span> Aguardando a confirmação da equipe</p>' +
-      '<p class="nota">Assim que a equipe confirmar o pagamento, sua passagem aparece nesta página e chega no seu e-mail. Guarde o código <b data-c2></b>.</p>' +
+      '<p class="nota">Quando a equipe confirmar, você recebe um e-mail de pagamento confirmado. O cartão de embarque chega depois, quando seu assento for definido. Guarde o código <b data-c2></b>.</p>' +
       '</div></div></div>';
     $('[data-c]', area).textContent = r.codigo;
     $('[data-c2]', area).textContent = r.codigo;
@@ -140,6 +142,18 @@
       if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(feito, function () { document.execCommand('copy'); feito(); });
       else { document.execCommand('copy'); feito(); }
     });
+  }
+
+  function mostraPago(r) {
+    var area = $('#area-reserva');
+    area.innerHTML = '';
+    var p = document.createElement('div'); p.className = 'cartao-msg';
+    p.innerHTML = '<p class="rotulo">Reserva <span data-c></span> • pagamento confirmado</p>' +
+      '<h3>Pagamento confirmado! Sua vaga está garantida.</h3>' +
+      '<p class="aguardando"><span class="pulso"></span> Aguardando a definição do seu assento</p>' +
+      '<p class="nota">Quando o assento for definido, o cartão de embarque com o QR Code do check-in aparece aqui e chega no seu e-mail.</p>';
+    $('[data-c]', p).textContent = r.codigo;
+    area.appendChild(p);
   }
 
   function mostraPassagem(r) {
