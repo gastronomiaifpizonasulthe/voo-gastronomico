@@ -83,8 +83,8 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       <h2>Lista de embarque</h2>
       <div class="resumo" id="resumo"></div>
       <div class="filtros" id="filtros">
-        <button type="button" data-f="todos" class="ativo">Todos</button>
-        <button type="button" data-f="bordo">A bordo</button>
+        <button type="button" data-f="bordo" class="ativo">A bordo</button>
+        <button type="button" data-f="todos">Todos</button>
         <button type="button" data-f="faltam">Faltam</button>
       </div>
       <input id="busca" type="search" placeholder="Buscar nome ou código" autocomplete="off">
@@ -117,9 +117,10 @@ input[type=password]{text-transform:none;letter-spacing:4px}
   }
 
   /* ---------- lista de embarque (super código) ---------- */
-  let passageiros = [], filtro = 'todos', timer = null;
+  let passageiros = [], filtro = 'bordo', timer = null;
   function iniciarLista() {
     $('#lista-box').hidden = false;
+    $('#painel').prepend($('#lista-box'));
     carregarLista();
     if (!timer) timer = setInterval(carregarLista, 20000);
   }
@@ -145,7 +146,7 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       if (filtro === 'faltam' && bordo) return false;
       return !busca || x.nome.toLowerCase().includes(busca) || x.codigo.toLowerCase().includes(busca);
     });
-    if (!itens.length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = 'Ninguém nesta lista.'; ul.append(li); return; }
+    if (!itens.length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = filtro === 'bordo' ? 'Ninguém fez check-in ainda.' : 'Ninguém nesta lista.'; ul.append(li); return; }
     itens.forEach(x => {
       const bordo = x.checkin.indexOf('OK') === 0;
       const li = document.createElement('li');
