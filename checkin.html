@@ -55,6 +55,17 @@ input[type=password]{text-transform:none;letter-spacing:4px}
 #lista .st.falta{background:var(--ar);color:var(--ca)}
 #lista .vazio{display:block;text-align:center;padding:16px;opacity:.7}
 .hora{font-size:12px;opacity:.7;margin:10px 0 0;text-align:right}
+#ajustes-box h2{font-size:24px}
+.ajuste{margin-bottom:12px}
+.ajuste input{text-transform:none}
+.passo{display:flex;gap:8px}.passo input{flex:1;text-align:center}
+.passo button{width:52px;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font:700 20px "Josefin Sans",sans-serif;cursor:pointer}
+.chave{display:flex;gap:6px}
+.chave button{flex:1;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:10px 6px;font:700 15px "Josefin Sans",sans-serif;cursor:pointer}
+.chave button.ativo[data-a=sim]{background:#3F7D3A;border-color:#3F7D3A;color:#fff}
+.chave button.ativo[data-a=nao]{background:var(--tj);border-color:var(--tj);color:#fff}
+.info{font-size:14px;margin:0 0 12px}
+.ok-msg{background:#E7F2E4;color:#2E5E2A;border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -91,6 +102,22 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       <ul id="lista"></ul>
       <p class="hora" id="hora"></p>
     </section>
+    <section class="cartao" id="ajustes-box" hidden>
+      <h2>Inscrições</h2>
+      <p class="info" id="ocupacao"></p>
+      <form id="form-ajustes">
+        <div class="ajuste"><label>Inscrições</label>
+          <div class="chave" id="chave-abertas"><button type="button" data-a="sim">Abertas</button><button type="button" data-a="nao">Fechadas</button></div>
+        </div>
+        <div class="ajuste"><label for="aj-valor">Valor da passagem (R$)</label><input id="aj-valor" inputmode="decimal" autocomplete="off" required></div>
+        <div class="ajuste"><label for="aj-vagas">Quantidade de vagas</label>
+          <div class="passo"><button type="button" data-d="-1">−</button><input id="aj-vagas" type="number" min="1" step="1" inputmode="numeric" required><button type="button" data-d="1">+</button><button type="button" data-d="5">+5</button></div>
+        </div>
+        <button class="btn" type="submit" id="btn-ajustes">Salvar</button>
+        <p class="erro" id="erro-ajustes" hidden></p>
+        <p class="ok-msg" id="ok-ajustes" hidden></p>
+      </form>
+    </section>
   </div>
 </main>
 <canvas id="canvas" hidden></canvas>
@@ -121,6 +148,8 @@ input[type=password]{text-transform:none;letter-spacing:4px}
   function iniciarLista() {
     $('#lista-box').hidden = false;
     $('#painel').prepend($('#lista-box'));
+    $('#ajustes-box').hidden = false;
+    carregarAjustes();
     carregarLista();
     if (!timer) timer = setInterval(carregarLista, 20000);
   }
@@ -168,6 +197,38 @@ input[type=password]{text-transform:none;letter-spacing:4px}
     desenharLista();
   });
   $('#busca').addEventListener('input', desenharLista);
+
+  /* ---------- ajustes das inscrições (super código) ---------- */
+  let abertas = 'sim';
+  function marcaChave() { $('#chave-abertas').querySelectorAll('button').forEach(b => b.classList.toggle('ativo', b.dataset.a === abertas)); }
+  function mostraAjustes(c) {
+    abertas = c.abertas === false ? 'nao' : 'sim'; marcaChave();
+    $('#aj-valor').value = Number(c.valor).toFixed(2).replace('.', ',');
+    $('#aj-vagas').value = c.vagas;
+    $('#aj-vagas').min = Math.max(1, c.ocupadas);
+    $('#ocupacao').textContent = c.ocupadas + ' de ' + c.vagas + ' vagas ocupadas (pagas ou aguardando PIX). ' + c.restantes + ' livres. Inscrições ' + (abertas === 'sim' ? 'abertas.' : 'fechadas.');
+  }
+  function carregarAjustes() {
+    return api({ acao: 'ajustes', pin }).then(r => { if (r.erro) throw new Error(r.erro); mostraAjustes(r); })
+      .catch(err => mostraErro($('#erro-ajustes'), err.message));
+  }
+  $('#chave-abertas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; abertas = b.dataset.a; marcaChave(); });
+  $('#form-ajustes').querySelector('.passo').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = $('#aj-vagas'); v.value = Math.max(Number(v.min) || 1, (Number(v.value) || 0) + Number(b.dataset.d));
+  });
+  $('#form-ajustes').addEventListener('submit', e => {
+    e.preventDefault();
+    mostraErro($('#erro-ajustes'), ''); $('#ok-ajustes').hidden = true;
+    const btn = $('#btn-ajustes'); btn.disabled = true; btn.textContent = 'Salvando...';
+    api({ acao: 'ajustes', pin, salvar: '1', valor: $('#aj-valor').value.trim(), vagas: $('#aj-vagas').value, abertas }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      mostraAjustes(r);
+      $('#ok-ajustes').textContent = 'Salvo. O site já mostra o novo valor e as vagas.'; $('#ok-ajustes').hidden = false;
+      carregarLista();
+    }).catch(err => mostraErro($('#erro-ajustes'), err.message))
+      .finally(() => { btn.disabled = false; btn.textContent = 'Salvar'; });
+  });
 
   $('#form-pin').addEventListener('submit', e => {
     e.preventDefault();
