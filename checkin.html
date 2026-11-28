@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check-in • Voo Gastronômico</title>
+<link rel="icon" href="logo-voo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#556B2F;--cr:#FFF9F0;--ar:#F4E7D3;--ca:#4A2E19;--te:#D35400;--tj:#C0392B;--mo:#D4A017;--dk:#A84300;--bd:#E5D8C3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Josefin Sans",system-ui,sans-serif;background:var(--ar);color:var(--ca);font-size:17px;line-height:1.45}
+header{background:var(--g);color:var(--cr);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:40px;background:var(--cr);border-radius:8px;padding:3px 6px}
+header b{font-size:14px;letter-spacing:3px}
+#contador{font-size:14px;font-weight:700}
+main{max-width:520px;margin:0 auto;padding:18px}
+h1,h2{font-family:Gelasio,Georgia,serif;margin:0 0 8px;line-height:1.1}
+.cartao{background:var(--cr);border-radius:18px;padding:18px;margin-bottom:16px;border:1px solid var(--bd)}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+input{width:100%;font:18px "Josefin Sans",sans-serif;border:1.5px solid var(--bd);border-radius:10px;padding:12px;background:#fff;color:var(--ca);text-transform:uppercase}
+input[type=password]{text-transform:none;letter-spacing:4px}
+.btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--te);color:var(--cr);font:700 17px "Josefin Sans",sans-serif;letter-spacing:1px;cursor:pointer;margin-top:10px}
+.btn.sec{background:var(--g)}
+.btn:disabled{opacity:.5}
+.linha{display:flex;gap:10px}.linha input{flex:1}.linha .btn{width:auto;padding:0 20px;margin:0}
+#video-box{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1;display:none}
+#video-box video{width:100%;height:100%;object-fit:cover}
+#video-box:after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,249,240,.85);border-radius:16px}
+#resultado{display:none;border-radius:18px;padding:20px;margin-bottom:16px;color:#fff}
+#resultado.ok{background:#3F7D3A}#resultado.ja{background:#2F5F8A}#resultado.pend{background:var(--mo);color:var(--ca)}#resultado.nao{background:var(--tj)}
+#resultado .tag{font-size:13px;font-weight:700;letter-spacing:3px}
+#resultado h2{font-size:30px;margin:6px 0}
+#resultado dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:16px}
+#resultado dt{font-weight:700;opacity:.85}
+#resultado dd{margin:0}
+#resultado .alerta{background:rgba(255,255,255,.95);color:var(--tj);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:12px}
+.erro{background:#FBEBEB;color:var(--tj);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="logo-voo.png" alt="Voo Gastronômico"><b>CHECK-IN • VG425</b><span id="contador"></span></header>
+<main>
+  <section class="cartao" id="entrar">
+    <h1>Check-in da equipe</h1>
+    <p>Digite o PIN da equipe para verificar as passagens.</p>
+    <form id="form-pin"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><button class="btn" type="submit">Entrar</button></form>
+    <p class="erro" id="erro-pin" hidden></p>
+  </section>
+
+  <div id="painel" hidden>
+    <div id="resultado" aria-live="polite"></div>
+    <section class="cartao">
+      <div id="video-box"><video id="video" playsinline muted></video></div>
+      <button class="btn sec" type="button" id="btn-camera">Ler QR Code da passagem</button>
+      <form id="form-codigo" style="margin-top:14px">
+        <label for="codigo">Ou digite o código</label>
+        <div class="linha"><input id="codigo" placeholder="VG0000" autocomplete="off" required><button class="btn" type="submit">Verificar</button></div>
+      </form>
+      <p class="erro" id="erro" hidden></p>
+    </section>
+  </div>
+</main>
+<canvas id="canvas" hidden></canvas>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script>
+{
+  const URL_API = ((window.VOO_CONFIG || {}).SCRIPT_URL || '').trim();
+  const $ = s => document.querySelector(s);
+  let pin = '';
+  try { pin = sessionStorage.getItem('voo-pin') || ''; } catch (e) {}
+
+  const api = p => fetch(URL_API + '?' + new URLSearchParams(p)).then(r => r.json());
+  const mostraErro = (el, msg) => { el.textContent = msg; el.hidden = !msg; };
+
+  function entrar(p) {
+    return api({ acao: 'verificar', codigo: 'TESTE', pin: p }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      pin = p;
+      try { sessionStorage.setItem('voo-pin', p); } catch (e) {}
+      $('#entrar').hidden = true; $('#painel').hidden = false;
+    });
+  }
+
+  $('#form-pin').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!URL_API) { mostraErro($('#erro-pin'), 'O site ainda não está ligado à planilha (config.js).'); return; }
+    entrar($('#pin').value.trim()).catch(err => mostraErro($('#erro-pin'), err.message));
+  });
+  if (pin && URL_API) entrar(pin).catch(() => { pin = ''; });
+
+  /* ---------- verificação ---------- */
+  function verificar(codigo, registrar) {
+    mostraErro($('#erro'), '');
+    codigo = String(codigo).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!codigo) return;
+    return api({ acao: registrar ? 'embarcar' : 'verificar', codigo, pin }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      mostraResultado(r);
+    }).catch(err => mostraErro($('#erro'), err.message));
+  }
+
+  function linha(dl, rotulo, valor) {
+    if (!valor && valor !== 0) return;
+    const dt = document.createElement('dt'); dt.textContent = rotulo;
+    const dd = document.createElement('dd'); dd.textContent = valor;
+    dl.append(dt, dd);
+  }
+
+  function mostraResultado(r) {
+    const box = $('#resultado');
+    box.innerHTML = ''; box.style.display = 'block';
+    const tag = document.createElement('p'); tag.className = 'tag';
+    const h = document.createElement('h2');
+    const dl = document.createElement('dl');
+    let classe, botao = false;
+    if (r.status === 'NAO_ENCONTRADO') {
+      classe = 'nao'; tag.textContent = 'NÃO ENCONTRADA'; h.textContent = r.codigo;
+      linha(dl, 'O que fazer', 'Confira o código. Sem reserva, não embarca.');
+    } else if (r.status !== 'PAGO') {
+      classe = r.status === 'AGUARDANDO PIX' ? 'pend' : 'nao';
+      tag.textContent = r.status === 'AGUARDANDO PIX' ? 'PIX NÃO CONFIRMADO' : 'RESERVA ' + r.status;
+      h.textContent = r.nome;
+      linha(dl, 'Código', r.codigo);
+      linha(dl, 'O que fazer', r.status === 'AGUARDANDO PIX' ? 'Peça o comprovante e confirme o PIX na planilha antes de liberar.' : 'Reserva inativa. Não libere.');
+    } else if (r.checkin && !r.registradoAgora) {
+      classe = 'ja'; tag.textContent = 'JÁ EMBARCOU'; h.textContent = r.nome;
+      linha(dl, 'Check-in', r.checkin.replace(/^OK ?/, '') || 'registrado');
+      linha(dl, 'Assento', String(r.assento).padStart(2, '0'));
+      linha(dl, 'Código', r.codigo);
+    } else {
+      classe = 'ok'; h.textContent = r.nome;
+      tag.textContent = r.registradoAgora ? 'EMBARQUE REGISTRADO' : 'PASSAGEM VÁLIDA';
+      linha(dl, 'Assento', String(r.assento).padStart(2, '0'));
+      linha(dl, 'Código', r.codigo);
+      linha(dl, 'Público', r.publico);
+      botao = !r.registradoAgora;
+    }
+    box.className = classe;
+    box.append(tag, h, dl);
+    if (r.restricao && r.status === 'PAGO') {
+      const a = document.createElement('p'); a.className = 'alerta';
+      a.textContent = 'Restrição alimentar: ' + r.restricao;
+      box.append(a);
+    }
+    if (botao) {
+      const b = document.createElement('button'); b.className = 'btn'; b.type = 'button';
+      b.textContent = 'Confirmar embarque';
+      b.addEventListener('click', () => { b.disabled = true; b.textContent = 'Registrando...'; verificar(r.codigo, true); });
+      box.append(b);
+    }
+    if (r.pagos !== undefined) $('#contador').textContent = r.embarcados + '/' + r.pagos + ' a bordo';
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('#form-codigo').addEventListener('submit', e => { e.preventDefault(); verificar($('#codigo').value, false); $('#codigo').value = ''; });
+
+  /* ---------- câmera ---------- */
+  let stream = null, lendo = false;
+  const video = $('#video'), canvas = $('#canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  function pararCamera() {
+    lendo = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; $('#video-box').style.display = 'none'; $('#btn-camera').textContent = 'Ler QR Code da passagem';
+  }
+  function quadro() {
+    if (!lendo) return;
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const lido = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+      if (lido && /VG[A-Z0-9]{4}/i.test(lido.data)) {
+        pararCamera();
+        if (navigator.vibrate) navigator.vibrate(80);
+        verificar(lido.data.match(/VG[A-Z0-9]{4}/i)[0], false);
+        return;
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+  $('#btn-camera').addEventListener('click', () => {
+    if (stream) { pararCamera(); return; }
+    mostraErro($('#erro'), '');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(s => {
+      stream = s; video.srcObject = s; video.play();
+      $('#video-box').style.display = 'block'; $('#btn-camera').textContent = 'Fechar câmera';
+      lendo = true; requestAnimationFrame(quadro);
+    }).catch(() => mostraErro($('#erro'), 'Não foi possível abrir a câmera. Libere o acesso ou digite o código.'));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voo Gastronômico • IFPI Campus Teresina Zona Sul • 15/12</title>
+<meta name="description" content="Uma viagem por 6 destinos sem sair do IFPI. Turma 425 de Gastronomia, 15 de dezembro, às 11h. São só 30 lugares.">
+<meta property="og:title" content="Voo Gastronômico • 15/12, 11h">
+<meta property="og:description" content="Argentina, Peru, México, China, Japão e Oriente Médio em uma experiência no IFPI Campus Teresina Zona Sul.">
+<meta property="og:image" content="logo-voo.png">
+<link rel="icon" href="logo-voo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#556B2F;--gd:#3F5222;--cr:#FFF9F0;--ar:#F4E7D3;--ca:#4A2E19;--te:#D35400;--tj:#C0392B;--mo:#D4A017;--dk:#A84300;--bd:#E5D8C3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Josefin Sans",system-ui,sans-serif;color:var(--ca);background:var(--cr);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.rotulo{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--dk);margin:0 0 6px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--te);color:var(--cr);border:0;border-radius:999px;padding:14px 26px;font:700 16px "Josefin Sans",sans-serif;letter-spacing:1px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--dk)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--cr);border:2px solid var(--cr)}
+/* topo */
+header.topo{position:sticky;top:0;z-index:10;background:rgba(255,249,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+header.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header.topo img{height:44px;width:auto}
+header.topo nav{display:flex;gap:22px;font-weight:700;font-size:14px;letter-spacing:1px}
+header.topo nav a{text-decoration:none}
+header.topo nav a.cta{color:var(--te)}
+@media(max-width:760px){header.topo nav a:not(.cta){display:none}}
+/* hero */
+.hero{background:var(--g);color:var(--cr);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .rotulo{color:var(--ar)}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:4px 0 14px}
+.hero p.sub{font-size:20px;color:var(--ar);max-width:30ch}
+.hero .dados{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.hero .dados span{border:1.5px solid rgba(255,249,240,.5);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;letter-spacing:1px}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.hero-logo{background:var(--cr);border-radius:24px;padding:26px;transform:rotate(2deg);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.rota-svg{position:absolute;left:-40px;bottom:-20px;width:520px;opacity:.25;pointer-events:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero-logo{max-width:300px}}
+section{padding:72px 0}
+section h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.intro .carimbo{justify-self:center;transform:scale(1.6)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.intro .carimbo{transform:scale(1.2)}}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.numeros div{background:var(--ar);border-radius:16px;padding:22px}
+.numeros b{display:block;font-family:Gelasio,serif;font-size:46px;color:var(--te);line-height:1}
+.numeros strong{display:block;font-size:18px;margin:6px 0 4px}
+.numeros p{margin:0;font-size:15px}
+@media(max-width:760px){.numeros{grid-template-columns:1fr}}
+/* etapas */
+.etapas{background:var(--ar)}
+.etapas ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:e}
+.etapas li{background:var(--cr);border-radius:16px;padding:18px;counter-increment:e;position:relative}
+.etapas li:before{content:counter(e);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:var(--cr);font-weight:700;margin-bottom:10px}
+.etapas li strong{display:block;font-size:17px;margin-bottom:4px}
+.etapas li span{font-size:14.5px}
+@media(max-width:900px){.etapas ol{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.etapas ol{grid-template-columns:1fr}}
+/* destinos */
+.destinos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.destino{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.destino-ilu{background:var(--cr)}
+.destino-ilu svg{width:100%;height:auto}
+.destino-topo{display:flex;gap:12px;align-items:center;padding:16px 18px 0}
+.destino-topo h3{font-size:26px}
+.destino-topo .rotulo{margin:0;font-size:11px}
+.destino>p{padding:0 18px;margin:10px 0;font-size:15.5px}
+.destino .prato{margin-top:auto;background:#FBE3D3;margin:auto 14px 14px;padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.destino .prato span{font-family:Gelasio,serif;font-weight:700;color:var(--tj);font-size:17px;line-height:1.2}
+.destino .prato small{display:block;font-family:"Josefin Sans",sans-serif;font-size:12px;letter-spacing:1px;color:var(--dk)}
+@media(max-width:900px){.destinos{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.destinos{grid-template-columns:1fr}}
+.bebida{margin-top:26px;background:var(--g);color:var(--cr);border-radius:18px;padding:20px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bebida h3{font-size:24px}
+.alergia{margin-top:16px;font-size:15px;background:#fff;border-left:5px solid var(--mo);padding:12px 16px;border-radius:8px}
+/* local */
+.local{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:stretch}
+.local iframe{width:100%;min-height:320px;border:0;border-radius:18px}
+.local dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0}
+.local dt{font-weight:700;letter-spacing:2px;font-size:13px;color:var(--dk);padding-top:3px}
+.local dd{margin:0}
+@media(max-width:760px){.local{grid-template-columns:1fr}}
+/* compra */
+.compra{background:var(--g);color:var(--cr)}
+.compra .rotulo{color:var(--ar)}
+.compra-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+@media(max-width:860px){.compra-grid{grid-template-columns:1fr}}
+.preco{font-family:Gelasio,serif;font-size:48px;margin:10px 0 2px}
+#restantes{font-weight:700;color:var(--mo)}
+form.cartao{background:var(--cr);color:var(--ca);border-radius:20px;padding:26px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campos .full{grid-column:1/-1}
+@media(max-width:560px){.campos{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+input,select,textarea{width:100%;font:16px "Josefin Sans",sans-serif;color:var(--ca);background:#fff;border:1.5px solid var(--bd);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(211,84,0,.25);border-color:var(--te)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:14px 0}
+.check input{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+#aviso-form,.erro{background:#FBEBEB;color:var(--tj);border-radius:10px;padding:10px 14px;font-weight:700;margin:12px 0 0}
+.passos{list-style:none;padding:0;margin:20px 0 0}
+.passos li{display:flex;gap:10px;margin:10px 0;color:var(--ar)}
+.passos b{color:var(--cr)}
+/* reserva / pix / passagem */
+#area-reserva{padding:56px 0;scroll-margin-top:70px}
+.pix{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:26px;max-width:760px;margin:0 auto}
+.pix h3{font-size:28px;margin-bottom:8px}
+.pix-grid{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start;margin-top:16px}
+.pix-grid .qr{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:6px}.pix-grid .qr svg{display:block;width:100%;height:auto}.nota{font-size:14px;margin:8px 0 0}
+.pix textarea{height:96px;font-size:13px;margin-bottom:10px}
+.aguardando{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--g)}
+.pulso{width:12px;height:12px;border-radius:50%;background:var(--g);animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(max-width:600px){.pix-grid{grid-template-columns:1fr}.pix-grid .qr{max-width:240px}}
+.carregando,.ok{text-align:center}
+.ok{font-size:30px;margin-bottom:22px;color:var(--g)}
+.cartao-msg{max-width:600px;margin:0 auto;text-align:center}
+.passagem{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 250px;background:var(--cr);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(74,46,25,.18);border:1px solid var(--bd)}
+.pass-main{padding:0 0 22px}
+.pass-head{background:var(--g);color:var(--cr);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:3px;font-size:13px}
+.pass-head img{height:38px;width:auto;background:var(--cr);border-radius:8px;padding:3px 6px}
+.pass-rota{display:flex;align-items:center;gap:16px;padding:20px 24px 6px}
+.pass-rota b{font-family:Gelasio,serif;font-size:40px;line-height:1}
+.pass-rota small{display:block;font-size:12px;letter-spacing:2px;color:var(--dk);font-weight:700}
+.pass-rota .linha{flex:1;border-top:2px dashed var(--te);position:relative}
+.pass-rota .linha svg{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--cr);padding:0 6px}
+.pass-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;padding:12px 24px 0}
+.pass-dados small{display:block;font-size:11px;letter-spacing:2px;color:var(--dk);font-weight:700}
+.pass-dados b{font-size:18px}
+.pass-dados .nome{grid-column:1/-1}
+.pass-dados .nome b{font-family:Gelasio,serif;font-size:26px}
+.pass-canhoto{border-left:2px dashed var(--bd);padding:20px;display:flex;flex-direction:column;gap:12px;background:#fff;position:relative}
+.pass-canhoto:before,.pass-canhoto:after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--cr)}
+.pass-canhoto:before{top:-12px}.pass-canhoto:after{bottom:-12px}
+.pass-canhoto .cod{font-family:Gelasio,serif;font-size:30px;color:var(--tj);letter-spacing:2px}
+.pass-canhoto [data-barras]{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px;width:150px}.pass-canhoto [data-barras] svg{display:block;width:100%;height:auto}
+.pass-acoes{text-align:center;margin-top:22px}
+@media(max-width:720px){.passagem{grid-template-columns:1fr}.pass-canhoto{border-left:0;border-top:2px dashed var(--bd)}.pass-canhoto:before,.pass-canhoto:after{display:none}.pass-dados{grid-template-columns:1fr 1fr}}
+/* voucher */
+.meu{background:var(--ar)}
+.meu form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.meu form div{flex:1;min-width:200px}
+#lembrete{background:#fff;border-radius:14px;padding:14px 18px;margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#lembrete[hidden]{display:none}
+footer{background:var(--ca);color:var(--ar);padding:36px 0;font-size:15px}
+footer .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer .marcas{display:flex;gap:18px;align-items:center;background:var(--cr);border-radius:14px;padding:10px 16px}
+footer .marcas img{height:64px;width:auto}
+@media print{
+  body *{visibility:hidden}
+  .passagem,.passagem *{visibility:visible}
+  .passagem{position:absolute;left:0;top:0;box-shadow:none;width:100%}
+  .pass-acoes{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a href="#inicio" aria-label="Voo Gastronômico, início"><img src="logo-voo.png" alt="Voo Gastronômico"></a>
+  <nav><a href="#o-que-e">O voo</a><a href="#rota">Rota</a><a href="#local">Local</a><a href="#minha-passagem">Minha passagem</a><a class="cta" href="#comprar">Garantir vaga</a></nav>
+</div></header>
+
+<main id="inicio">
+<section class="hero" style="padding:0">
+  <svg class="rota-svg" viewBox="0 0 520 260" aria-hidden="true"><path d="M10 240 C120 240 160 120 240 120 C300 120 320 180 280 196 C240 212 230 150 300 110 C380 64 440 60 510 20" fill="none" stroke="#FFF9F0" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div>
+      <p class="rotulo">Turma 425 • Gastronomia IFPI Campus Teresina Zona Sul</p>
+      <h1>Voo Gastronômico</h1>
+      <p class="sub">Uma viagem por seis destinos sem sair do IFPI.</p>
+      <div class="dados"><span>15 DEZ 2026</span><span>EMBARQUE 11H</span><span>30 LUGARES</span></div>
+      <div class="acoes"><a class="btn" href="#comprar">Garantir minha vaga</a><a class="btn sec" href="#rota">Ver a rota</a></div>
+    </div>
+    <div class="hero-logo"><img src="logo-voo.png" alt="Logo do Voo Gastronômico"></div>
+  </div>
+</section>
+
+<section id="o-que-e"><div class="wrap">
+  <div class="intro">
+    <div>
+      <p class="rotulo">O que é</p>
+      <h2>Uma experiência imersiva à mesa</h2>
+      <p>No Voo Gastronômico, você embarca como passageiro em uma rota por diferentes culturas alimentares. Cada parada junta um prato típico, um vídeo sobre o destino, música, ambientação e um carimbo no seu passaporte.</p>
+      <p>Tudo é preparado pelos estudantes do curso de Gastronomia do IFPI Campus Teresina Zona Sul.</p>
+    </div>
+    <div class="carimbo"><svg width="126" height="86" viewBox="-40 0 136 96" aria-hidden="true" style="opacity:.9;transform:rotate(-10deg)"><path d="M-40 36 q5.75 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="#D35400" stroke-width="1.3"/><path d="M-40 43 q5.75 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="#D35400" stroke-width="1.3"/><path d="M-40 50 q5.75 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="#D35400" stroke-width="1.3"/><path d="M-40 57 q5.75 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="#D35400" stroke-width="1.3"/><circle cx="48" cy="48" r="44" fill="#FFF9F0" stroke="#D35400" stroke-width="2"/><circle cx="48" cy="48" r="38" fill="none" stroke="#D35400" stroke-width="1"/><defs><path id="tBUENOSAIRE" d="M14 48 A34 34 0 0 1 82 48"/><path id="bBUENOSAIRE" d="M10 48 A38 38 0 0 0 86 48"/></defs><text font-family="Josefin Sans,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#D35400"><textPath href="#tBUENOSAIRE" startOffset="50%" text-anchor="middle">BUENOS AIRES</textPath></text><g transform="translate(28 30)" fill="none" stroke="#D35400" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 34 L12 14 L18 22 L26 8 L40 34 Z"/><path d="M8 20 l4 -6 l3 4"/><path d="M23 13 l3 -5 l4 6"/><path d="M4 36 h32"/></g></svg></div>
+  </div>
+  <div class="numeros">
+    <div><b>30</b><strong>passageiros</strong><p>Vagas para estudantes, servidores, docentes e convidados.</p></div>
+    <div><b>6</b><strong>destinos</strong><p>Argentina, Peru, México, China, Japão e Oriente Médio.</p></div>
+    <div><b>1</b><strong>experiência</strong><p>Passaporte personalizado, ambientação, vídeos, música, serviço de bordo e degustação.</p></div>
+  </div>
+</div></section>
+
+<section class="etapas"><div class="wrap">
+  <p class="rotulo">Como funciona o embarque</p>
+  <h2>Sua rota em 5 etapas</h2>
+  <ol>
+    <li><strong>Check-in</strong><span>Na recepção você recebe o passaporte e a bebida de bordo.</span></li>
+    <li><strong>Américas</strong><span>Primeiras paradas: Argentina e Peru.</span></li>
+    <li><strong>Entre sabores e fronteiras</strong><span>Milho, vapor e especiarias: México e China.</span></li>
+    <li><strong>Chegada ao Oriente</strong><span>Delicadeza no Japão e um final doce no Oriente Médio.</span></li>
+    <li><strong>Desembarque</strong><span>Passaporte completo, com os 6 carimbos da viagem.</span></li>
+  </ol>
+</div></section>
+
+<section id="rota"><div class="wrap">
+  <p class="rotulo">Plano de voo e cardápio</p>
+  <h2>Os seis destinos</h2>
+  <div class="destinos">
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><polygon points="0,150 40,80 62,105 100,40 140,110 170,75 215,150" fill="#3D7EBF"/><polygon points="100,40 112,62 104,58 96,66 90,58" fill="#fff"/><polygon points="40,80 49,96 42,93 35,98" fill="#fff"/><polygon points="170,75 179,91 172,88 165,93" fill="#fff"/><path d="M0 150 Q80 128 170 142 T330 136 V170 H0 Z" fill="#6E8B3D"/><path d="M0 160 Q110 146 220 158 T330 154 V170 H0 Z" fill="#3F5222"/><g stroke="#3F5222" stroke-width="2" stroke-linecap="round"><path d="M200 142 v-8 M206 141 v-10 M212 142 v-7"/></g></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#3D7EBF"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#DCE9F5"/><polygon points="9,52 25,26 32,36 40,22 55,52" fill="#3D7EBF"/><polygon points="25,26 29,33 21,33" fill="#fff"/><polygon points="40,22 44,29 36,29" fill="#fff"/></svg><div><p class="rotulo">PARADA 1 DE 6</p><h3>Argentina</h3></div></div>
+  <p>Terra de pampas, parrillas e empanadas. A culinária argentina reúne influências indígenas, espanholas e italianas.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 28 Q22 0 40 28 Z"/><path d="M4 28 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0 q3 -3 4 0"/><path d="M14 18 q2 1 4 0 M22 14 q2 1 4 0"/></svg><span><small>O que você vai provar</small>Empanada de carne com chimichurri</span></p>
+</article>
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><polygon points="20,150 80,40 120,95 150,60 200,150" fill="#6E8B3D"/><polygon points="80,40 92,62 70,62" fill="#3F5222"/><g fill="#C9B79C" stroke="#8A6B4E" stroke-width="1"><rect x="70" y="104" width="70" height="10"/><rect x="62" y="114" width="86" height="10"/><rect x="54" y="124" width="102" height="10"/><rect x="88" y="94" width="16" height="10"/></g><path d="M0 150 Q100 132 200 146 T330 140 V170 H0 Z" fill="#3F5222"/><g fill="#5A3E2B"><path d="M196 140 c0-10 4-14 10-14 h16 c4 0 6-8 6-16 l-2-6 h6 l2 6 c2 8 0 20-4 24 v14 h-4 v-10 h-14 v10 h-4 v-10 h-4 v10 h-4z"/></g></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#C0392B"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#F6DCD3"/><polygon points="9,52 22,30 30,40 40,20 55,52" fill="#C0392B"/><path d="M14 52 L24 44 L30 47 L38 40 L50 52 Z" fill="#8E2A1F"/><polygon points="40,20 44,27 36,27" fill="#fff"/></svg><div><p class="rotulo">PARADA 2 DE 6</p><h3>Peru</h3></div></div>
+  <p>A cozinha peruana é marcada pelo encontro entre ingredientes andinos, tradição indígena e influências europeias e asiáticas.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="22" cy="14" rx="13" ry="4"/><path d="M9 14 v14 q13 8 26 0 v-14"/><path d="M9 20 q13 6 26 0"/><path d="M18 9 q4 -6 8 0 M22 8 v-4"/><path d="M2 32 q20 8 40 0"/></svg><span><small>O que você vai provar</small>Causa limeña de frango</span></p>
+</article>
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><g fill="#D4A017"><rect x="40" y="120" width="130" height="16"/><rect x="52" y="104" width="106" height="16"/><rect x="64" y="88" width="82" height="16"/><rect x="76" y="72" width="58" height="16"/><rect x="92" y="56" width="26" height="16"/></g><g stroke="#B88A0E" stroke-width="2"><path d="M40 120 h130 M52 104 h106 M64 88 h82 M76 72 h58"/></g><rect x="99" y="72" width="12" height="64" fill="#B88A0E"/><path d="M0 146 Q110 128 220 142 T330 138 V170 H0 Z" fill="#6E8B3D"/><g fill="#556B2F"><rect x="190" y="96" width="12" height="54" rx="6"/><path d="M190 120 h-12 v-18 a5 5 0 0 1 10 0 v8 h2z"/><path d="M202 112 h12 v-16 a5 5 0 0 1 10 0 v26 h-22z"/><rect x="18" y="112" width="9" height="38" rx="4.5"/><path d="M27 128 h8 v-12 a4 4 0 0 1 8 0 v18 h-16z"/></g></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#556B2F"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#E3EAD4"/><rect x="28" y="16" width="8" height="36" rx="4" fill="#556B2F"/><path d="M28 34 H21 V24" stroke="#556B2F" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M36 30 H43 V20" stroke="#556B2F" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="12" y="51" width="40" height="3" fill="#A07A4A"/></svg><div><p class="rotulo">PARADA 3 DE 6</p><h3>México</h3></div></div>
+  <p>Milho, pimentas, feijões e tomates formam a base de uma das culturas alimentares mais influentes das Américas.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 30 Q4 8 22 8 Q40 8 40 30"/><path d="M8 28 Q8 14 22 13 Q36 14 36 28"/><path d="M10 16 q3 -4 6 0 q3 -4 6 0 q3 -4 6 0 q3 -4 6 0"/><circle cx="15" cy="20" r="1.5"/><circle cx="27" cy="19" r="1.5"/><path d="M2 32 h40"/></svg><span><small>O que você vai provar</small>Mini taco de carne</span></p>
+</article>
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><path d="M0 150 Q40 90 80 120 Q120 80 170 130 Q200 110 230 150 Z" fill="#6E8B3D"/><g fill="#C0392B"><polygon points="100,38 140,38 152,46 88,46"/><rect x="106" y="46" width="28" height="12"/><polygon points="94,58 146,58 160,68 80,68"/><rect x="100" y="68" width="40" height="14"/><polygon points="86,82 154,82 170,93 70,93"/><rect x="94" y="93" width="52" height="22"/><polygon points="78,115 162,115 176,124 64,124"/><rect x="88" y="124" width="64" height="24"/><rect x="118" y="26" width="4" height="12"/></g><rect x="112" y="130" width="16" height="18" fill="#FFF9F0"/><path d="M0 150 Q110 138 220 150 T330 146 V170 H0 Z" fill="#3F5222"/></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#C0392B"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#FBEDE7"/><polygon points="22,22 42,22 47,26 17,26" fill="#C0392B"/><rect x="25" y="26" width="14" height="6" fill="#C0392B"/><polygon points="18,32 46,32 51,36 13,36" fill="#C0392B"/><rect x="22" y="36" width="20" height="7" fill="#C0392B"/><polygon points="14,43 50,43 55,47 9,47" fill="#C0392B"/><rect x="18" y="47" width="28" height="6" fill="#C0392B"/><rect x="31" y="15" width="2" height="7" fill="#C0392B"/></svg><div><p class="rotulo">PARADA 4 DE 6</p><h3>China</h3></div></div>
+  <p>A gastronomia chinesa apresenta grande diversidade regional e técnicas como vapor, salteado e cozimentos rápidos.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30 Q5 8 22 8 Q39 8 39 30 Z"/><path d="M22 8 q-2 6 -8 10 M22 8 q2 6 8 10 M22 8 v10"/><path d="M2 33 h40"/></svg><span><small>O que você vai provar</small>Bao recheado com carne suína</span></p>
+</article>
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><polygon points="10,150 90,48 120,48 200,150" fill="#7FA7C9"/><path d="M90 48 h30 l14 18 l-10 -4 l-8 8 l-8 -8 l-8 8 l-8 -8 l-10 4 z" fill="#fff"/><path d="M0 150 Q100 136 200 148 T330 142 V170 H0 Z" fill="#6E8B3D"/><g fill="#C0392B" transform="translate(-24 6)"><path d="M150 86 Q190 78 230 86 L230 94 Q190 86 150 94 Z"/><rect x="156" y="100" width="68" height="6"/><rect x="164" y="90" width="8" height="58"/><rect x="208" y="90" width="8" height="58"/></g><g fill="#F2A7B8"><circle cx="30" cy="70" r="6"/><circle cx="44" cy="60" r="5"/><circle cx="20" cy="86" r="5"/><circle cx="56" cy="74" r="4"/></g><path d="M0 50 Q30 60 56 74 M30 66 L20 86 M38 64 L44 60" stroke="#5A3E2B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#C0392B"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#FBEDE7"/><path d="M11 20 Q32 14 53 20 L53 25 Q32 19 11 25 Z" fill="#C0392B"/><rect x="14" y="29" width="36" height="4" fill="#C0392B"/><rect x="19" y="22" width="5" height="31" fill="#C0392B"/><rect x="40" y="22" width="5" height="31" fill="#C0392B"/><rect x="30" y="29" width="4" height="8" fill="#C0392B"/></svg><div><p class="rotulo">PARADA 5 DE 6</p><h3>Japão</h3></div></div>
+  <p>A culinária japonesa valoriza equilíbrio, textura, sazonalidade e apresentação.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 28 Q8 6 30 8 Q40 14 34 24 Q20 32 4 28 Z"/><path d="M10 22 q4 -8 2 -14 M16 24 q4 -8 4 -16 M22 24 q4 -6 6 -14 M28 22 q3 -4 5 -10"/></svg><span><small>O que você vai provar</small>Gyoza de porco</span></p>
+</article>
+<article class="destino">
+  <div class="destino-ilu"><svg width="329" height="170" viewBox="0 0 330 170" role="img" aria-hidden="true" style="display:block"><path d="M0 150 Q60 120 130 140 Q190 118 240 146 L240 150 Z" fill="#E9C46A"/><g fill="#D4A017"><path d="M70 96 Q70 62 105 54 Q140 62 140 96 Z"/><rect x="103" y="40" width="4" height="14"/><rect x="62" y="96" width="86" height="50"/><rect x="40" y="70" width="10" height="76"/><polygon points="40,70 45,56 50,70"/><rect x="160" y="70" width="10" height="76"/><polygon points="160,70 165,56 170,70"/></g><path d="M94 146 v-22 a11 11 0 0 1 22 0 v22 z" fill="#FFF9F0"/><path d="M0 146 Q110 136 220 148 T330 144 V170 H0 Z" fill="#D9B45A"/><g fill="#556B2F"><rect x="196" y="98" width="5" height="50"/><path d="M198 98 q-22 -6 -28 10 q14 -10 28 -8 q-10 -14 -26 -12 q16 0 26 8 q2 -16 20 -16 q-14 6 -18 16 q18 -6 26 8 q-14 -10 -28 -6z"/></g></svg></div>
+  <div class="destino-topo"><svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="60" height="60" fill="#D4A017"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 3"/><rect x="7" y="7" width="50" height="50" fill="#FBF1D6"/><path d="M22 38 Q22 24 32 21 Q42 24 42 38 Z" fill="#D4A017"/><rect x="31" y="15" width="2" height="6" fill="#D4A017"/><rect x="18" y="38" width="28" height="15" fill="#D4A017"/><rect x="28" y="43" width="8" height="10" rx="4" fill="#FFF9F0"/><rect x="11" y="24" width="4" height="29" fill="#D4A017"/><rect x="49" y="24" width="4" height="29" fill="#D4A017"/><polygon points="11,24 13,18 15,24" fill="#D4A017"/><polygon points="49,24 51,18 53,24" fill="#D4A017"/></svg><div><p class="rotulo">PARADA 6 DE 6</p><h3>Oriente Médio</h3></div></div>
+  <p>Tradições culinárias milenares, marcadas por especiarias, frutos secos, cereais, mel e águas aromáticas.</p>
+  <p class="prato"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18 L22 8 L40 18 L22 28 Z"/><path d="M4 18 v8 l18 10 l18 -10 v-8"/><path d="M4 22 l18 10 l18 -10"/><path d="M14 16 l2 -1 M22 13 l2 -1 M28 18 l2 -1"/></svg><span><small>O que você vai provar</small>Baklava</span></p>
+</article>
+  </div>
+  <div class="bebida"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="22" fill="#FFF9F0"/><ellipse cx="32" cy="24" rx="14" ry="5" fill="#F4E7D3"/><path d="M36 24 L46 6" stroke="#D35400" stroke-width="3" stroke-linecap="round"/></svg><div><p class="rotulo" style="color:var(--ar);margin:0">Bebida de bordo</p><h3>Limonada de coco</h3></div><p style="margin:0;flex:1;min-width:220px">Refrescante, cítrica e tropical: leite de coco, limão, açúcar, água e gelo.</p></div>
+  <p class="alergia"><b>Atenção:</b> o menu contém itens com glúten, ovos, leite, soja e castanhas. Informe qualquer restrição alimentar na compra.</p>
+</div></section>
+
+<section id="local" style="background:var(--ar)"><div class="wrap local">
+  <div>
+    <p class="rotulo">Embarque confirmado</p>
+    <h2>15 de dezembro, às 11h</h2>
+    <dl>
+      <dt>DATA</dt><dd>Terça, 15 de dezembro de 2026</dd>
+      <dt>HORÁRIO</dt><dd>Check-in às 11h</dd>
+      <dt>LOCAL</dt><dd>IFPI Campus Teresina Zona Sul<br>Av. Pedro Freitas, 1020, São Pedro, Teresina (PI), 64019-368</dd>
+    </dl>
+    <p style="font-size:15px"><b>Realização:</b> Projeto Integrado (Eventos para Gastronomia, Cozinha das Américas e Cozinha Oriental), Turma 425.</p>
+  </div>
+  <iframe title="Mapa do IFPI Campus Teresina Zona Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-5.102364,-42.812936&z=16&output=embed"></iframe>
+</div></section>
+
+<section class="compra" id="comprar"><div class="wrap compra-grid">
+  <div>
+    <p class="rotulo">Garanta sua vaga</p>
+    <h2>Compre sua passagem</h2>
+    <p class="preco" id="preco">R$ 130,00</p>
+    <p id="restantes"></p>
+    <ol class="passos">
+      <li><b>1.</b> Preencha seus dados e reserve sua vaga.</li>
+      <li><b>2.</b> Pague o PIX gerado na hora, pelo QR Code ou copia e cola.</li>
+      <li><b>3.</b> A equipe confirma o pagamento e sua passagem chega no e-mail e aparece no site.</li>
+    </ol>
+  </div>
+  <form class="cartao" id="form-reserva" novalidate>
+    <div class="campos">
+      <div class="full"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required></div>
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(86) 99999-9999" required></div>
+      <div class="full"><label for="publico">Você é</label><select id="publico" name="publico" required><option value="">Selecione</option><option>Estudante do IFPI</option><option>Servidor(a) do IFPI</option><option>Docente do IFPI</option><option>Convidado(a)</option></select></div>
+      <div class="full"><label for="restricao">Restrição ou alergia alimentar (opcional)</label><textarea id="restricao" name="restricao" rows="2" placeholder="Ex.: alergia a castanhas"></textarea></div>
+    </div>
+    <label class="check"><input type="checkbox" name="consentimento" required> <span>Autorizo o uso destes dados só para a minha reserva, pagamento e check-in no Voo Gastronômico.</span></label>
+    <button class="btn" id="btn-comprar" type="submit" style="width:100%;justify-content:center">Reservar e gerar PIX de <span id="btn-valor">R$ 130,00</span></button>
+    <p id="aviso-form" hidden></p>
+    <p style="font-size:13px;margin:12px 0 0;color:#7A5A3C">Depois de enviar, aparecem o QR Code e o PIX copia e cola. Sua vaga fica segura por 48 horas enquanto a equipe confirma o pagamento.</p>
+  </form>
+</div></section>
+
+<div class="wrap"><div id="area-reserva" hidden></div></div>
+
+<section class="meu" id="minha-passagem"><div class="wrap">
+  <p class="rotulo">Já comprou?</p>
+  <h2>Ver minha passagem</h2>
+  <p>Digite o código da reserva (começa com VG) e o e-mail usado na compra.</p>
+  <form id="form-voucher">
+    <div><label for="v-codigo">Código</label><input id="v-codigo" name="codigo" placeholder="VG0000" required></div>
+    <div><label for="v-email">E-mail</label><input id="v-email" name="email" type="email" required></div>
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <div id="lembrete" hidden><span>Encontramos uma reserva feita neste aparelho.</span><button class="btn" type="button">Abrir minha reserva</button></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Voo Gastronômico</b><br>Turma 425 • Gastronomia IFPI Campus Teresina Zona Sul<br>Instagram: <a href="https://www.instagram.com/gastronomiaifpizonasul/">@gastronomiaifpizonasul</a></div>
+  <div class="marcas"><img src="logo-voo.png" alt="Voo Gastronômico"><img src="marca-ifpi.png" alt="IFPI Campus Teresina Zona Sul"></div>
+</div></footer>
+
+<template id="tpl-passagem">
+  <div class="passagem">
+    <div class="pass-main">
+      <div class="pass-head"><span>CARTÃO DE EMBARQUE • VOO VG425</span><img src="logo-voo.png" alt=""></div>
+      <div class="pass-rota">
+        <div><small>ORIGEM</small><b>THE</b><small>TERESINA</small></div>
+        <div class="linha"><svg width="34" height="28" viewBox="0 0 200 200" aria-hidden="true" style="transform:translateX(-50%) rotate(90deg)"><path d="M100 18 C108 18 112 30 112 44 L112 84 L178 118 L178 132 L112 114 L110 158 L132 174 L132 184 L100 176 L68 184 L68 174 L90 158 L88 114 L22 132 L22 118 L88 84 L88 44 C88 30 92 18 100 18 Z" fill="#D35400"/></svg></div>
+        <div style="text-align:right"><small>DESTINO</small><b>6×</b><small>PAÍSES</small></div>
+      </div>
+      <div class="pass-dados">
+        <div class="nome"><small>PASSAGEIRO</small><b data-nome></b></div>
+        <div><small>DATA</small><b>15 DEZ 2026</b></div>
+        <div><small>EMBARQUE</small><b>11:00</b></div>
+        <div><small>ASSENTO</small><b data-assento></b></div>
+        <div><small>LOCALIZADOR</small><b data-codigo></b></div>
+        <div><small>PORTÃO</small><b>IFPI ZONA SUL</b></div>
+        <div><small>CLASSE</small><b>DEGUSTAÇÃO</b></div>
+      </div>
+    </div>
+    <div class="pass-canhoto">
+      <small style="font-size:11px;letter-spacing:2px;color:var(--dk);font-weight:700">LOCALIZADOR</small>
+      <span class="cod" data-codigo2></span>
+      <div data-barras></div>
+      <small style="font-size:13px">Mostre este QR Code no check-in. Teresina • 15/12 • 11h</small>
+    </div>
+  </div>
+  <p class="pass-acoes"><button class="btn" type="button" data-imprimir>Salvar ou imprimir passagem</button></p>
+</template>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
