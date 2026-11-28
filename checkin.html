@@ -37,6 +37,24 @@ input[type=password]{text-transform:none;letter-spacing:4px}
 #resultado dd{margin:0}
 #resultado .alerta{background:rgba(255,255,255,.95);color:var(--tj);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:12px}
 .erro{background:#FBEBEB;color:var(--tj);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+#lista-box h2{font-size:24px}
+.resumo{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.resumo span{background:var(--ar);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.filtros{display:flex;gap:6px;margin-bottom:10px}
+.filtros button{flex:1;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:8px 6px;font:700 14px "Josefin Sans",sans-serif;cursor:pointer}
+.filtros button.ativo{background:var(--g);color:var(--cr)}
+#busca{text-transform:none;font-size:16px;padding:10px;margin-bottom:10px}
+#lista{list-style:none;margin:0;padding:0}
+#lista li{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--bd)}
+#lista .as{font:700 18px Gelasio,Georgia,serif;color:var(--dk);text-align:center}
+#lista .nm{font-weight:700}
+#lista .sub{font-size:13px;opacity:.8}
+#lista .rs{font-size:13px;color:var(--tj);font-weight:700}
+#lista .st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#lista .st.ok{background:#3F7D3A;color:#fff}
+#lista .st.falta{background:var(--ar);color:var(--ca)}
+#lista .vazio{display:block;text-align:center;padding:16px;opacity:.7}
+.hora{font-size:12px;opacity:.7;margin:10px 0 0;text-align:right}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -61,6 +79,18 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       </form>
       <p class="erro" id="erro" hidden></p>
     </section>
+    <section class="cartao" id="lista-box" hidden>
+      <h2>Lista de embarque</h2>
+      <div class="resumo" id="resumo"></div>
+      <div class="filtros" id="filtros">
+        <button type="button" data-f="todos" class="ativo">Todos</button>
+        <button type="button" data-f="bordo">A bordo</button>
+        <button type="button" data-f="faltam">Faltam</button>
+      </div>
+      <input id="busca" type="search" placeholder="Buscar nome ou código" autocomplete="off">
+      <ul id="lista"></ul>
+      <p class="hora" id="hora"></p>
+    </section>
   </div>
 </main>
 <canvas id="canvas" hidden></canvas>
@@ -82,8 +112,61 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       pin = p;
       try { sessionStorage.setItem('voo-pin', p); } catch (e) {}
       $('#entrar').hidden = true; $('#painel').hidden = false;
+      if (r.perfil === 'admin') iniciarLista();
     });
   }
+
+  /* ---------- lista de embarque (super código) ---------- */
+  let passageiros = [], filtro = 'todos', timer = null;
+  function iniciarLista() {
+    $('#lista-box').hidden = false;
+    carregarLista();
+    if (!timer) timer = setInterval(carregarLista, 20000);
+  }
+  function carregarLista() {
+    return api({ acao: 'lista', pin }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      passageiros = r.passageiros || [];
+      const resumo = $('#resumo'); resumo.innerHTML = '';
+      [r.embarcados + ' a bordo', (r.pagos - r.embarcados) + ' faltam', r.pagos + ' pagos', r.aguardandoPix + ' aguardando PIX'].forEach(t => {
+        const s = document.createElement('span'); s.textContent = t; resumo.append(s);
+      });
+      $('#contador').textContent = r.embarcados + '/' + r.pagos + ' a bordo';
+      $('#hora').textContent = 'Atualizado às ' + r.atualizado + ' (a cada 20 s)';
+      desenharLista();
+    }).catch(err => { $('#hora').textContent = 'Erro ao atualizar: ' + err.message; });
+  }
+  function desenharLista() {
+    const ul = $('#lista'); ul.innerHTML = '';
+    const busca = $('#busca').value.trim().toLowerCase();
+    const itens = passageiros.filter(x => {
+      const bordo = x.checkin.indexOf('OK') === 0;
+      if (filtro === 'bordo' && !bordo) return false;
+      if (filtro === 'faltam' && bordo) return false;
+      return !busca || x.nome.toLowerCase().includes(busca) || x.codigo.toLowerCase().includes(busca);
+    });
+    if (!itens.length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = 'Ninguém nesta lista.'; ul.append(li); return; }
+    itens.forEach(x => {
+      const bordo = x.checkin.indexOf('OK') === 0;
+      const li = document.createElement('li');
+      const as = document.createElement('span'); as.className = 'as'; as.textContent = String(x.assento).padStart(2, '0');
+      const meio = document.createElement('div');
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = x.nome;
+      const sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = x.codigo + (x.publico ? ' • ' + x.publico : '');
+      meio.append(nm, sub);
+      if (x.restricao) { const rs = document.createElement('div'); rs.className = 'rs'; rs.textContent = 'Restrição: ' + x.restricao; meio.append(rs); }
+      const st = document.createElement('span'); st.className = 'st ' + (bordo ? 'ok' : 'falta');
+      st.textContent = bordo ? 'A bordo ' + x.checkin.replace(/^OK ?\S* ?/, '') : 'Falta';
+      li.append(as, meio, st); ul.append(li);
+    });
+  }
+  $('#filtros').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtro = b.dataset.f;
+    $('#filtros').querySelectorAll('button').forEach(x => x.classList.toggle('ativo', x === b));
+    desenharLista();
+  });
+  $('#busca').addEventListener('input', desenharLista);
 
   $('#form-pin').addEventListener('submit', e => {
     e.preventDefault();
@@ -100,6 +183,7 @@ input[type=password]{text-transform:none;letter-spacing:4px}
     return api({ acao: registrar ? 'embarcar' : 'verificar', codigo, pin }).then(r => {
       if (r.erro) throw new Error(r.erro);
       mostraResultado(r);
+      if (r.registradoAgora && timer) carregarLista();
     }).catch(err => mostraErro($('#erro'), err.message));
   }
 
