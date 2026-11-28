@@ -1,7 +1,7 @@
 window.VOO_CONFIG = {
   // URL do app da Web do Google Apps Script (termina em /exec).
   // Enquanto estiver vazia, o site mostra que as vendas ainda não abriram.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzz_Yp-rQbxbpfBWzgBrxjsG7XTynQYkRmp-9Npmr5jnsaVSaNqR_SilgJ085HR5Uf-bg/exec",
 
   // Valor da passagem (o mesmo da propriedade VALOR do script).
   VALOR: 130.00,
