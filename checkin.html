@@ -66,6 +66,16 @@ input[type=password]{text-transform:none;letter-spacing:4px}
 .chave button.ativo[data-a=nao]{background:var(--tj);border-color:var(--tj);color:#fff}
 .info{font-size:14px;margin:0 0 12px}
 .ok-msg{background:#E7F2E4;color:#2E5E2A;border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+#nome-busca{text-transform:none}
+#achados{list-style:none;margin:10px 0 0;padding:0}
+#achados li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}
+#achados .nm{font-weight:700;font-size:17px}
+#achados .sub{font-size:13px;opacity:.8}
+#achados .st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#achados .st.ok{background:#3F7D3A;color:#fff}
+#achados .st.pago{background:var(--ar);color:var(--ca)}
+#achados .st.pend{background:#F6E3B4;color:#7A5200}
+#achados .vazio{padding:10px 2px;opacity:.75}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -89,6 +99,14 @@ input[type=password]{text-transform:none;letter-spacing:4px}
         <div class="linha"><input id="codigo" placeholder="VG0000" autocomplete="off" required><button class="btn" type="submit">Verificar</button></div>
       </form>
       <p class="erro" id="erro" hidden></p>
+    </section>
+    <section class="cartao" id="busca-box">
+      <form id="form-nome">
+        <label for="nome-busca">Buscar pelo nome</label>
+        <div class="linha"><input id="nome-busca" placeholder="Ex.: Maria Silva" autocomplete="off" required minlength="3"><button class="btn" type="submit">Buscar</button></div>
+      </form>
+      <p class="erro" id="erro-nome" hidden></p>
+      <ul id="achados"></ul>
     </section>
     <section class="cartao" id="lista-box" hidden>
       <h2>Lista de embarque</h2>
@@ -301,6 +319,32 @@ input[type=password]{text-transform:none;letter-spacing:4px}
     if (r.pagos !== undefined) $('#contador').textContent = r.embarcados + '/' + r.pagos + ' a bordo';
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  $('#form-nome').addEventListener('submit', e => {
+    e.preventDefault();
+    mostraErro($('#erro-nome'), '');
+    const ul = $('#achados'); ul.innerHTML = '';
+    const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Buscando...';
+    api({ acao: 'buscar', nome: $('#nome-busca').value.trim(), pin }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      if (!r.resultados.length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = 'Nenhuma reserva com esse nome.'; ul.append(li); return; }
+      r.resultados.forEach(x => {
+        const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
+        const meio = document.createElement('div');
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = x.nome;
+        const sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = x.codigo + (x.assento ? ' • assento ' + x.assento : '');
+        meio.append(nm, sub);
+        const st = document.createElement('span'); const bordo = x.checkin.indexOf('OK') === 0;
+        st.className = 'st ' + (bordo ? 'ok' : x.status === 'PAGO' ? 'pago' : 'pend');
+        st.textContent = bordo ? 'A bordo' : x.status === 'PAGO' ? 'Pago' : x.status === 'EXPIRADO' ? 'Expirada' : x.status === 'CANCELADO' ? 'Cancelada' : 'Aguardando PIX';
+        b.append(meio, st);
+        b.addEventListener('click', () => { verificar(x.codigo, false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        li.append(b); ul.append(li);
+      });
+      if (r.total > r.resultados.length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = 'Mostrando 20 de ' + r.total + '. Digite mais do nome.'; ul.append(li); }
+    }).catch(err => mostraErro($('#erro-nome'), err.message))
+      .finally(() => { btn.disabled = false; btn.textContent = 'Buscar'; });
+  });
 
   $('#form-codigo').addEventListener('submit', e => { e.preventDefault(); verificar($('#codigo').value, false); $('#codigo').value = ''; });
 
