@@ -32,7 +32,7 @@
   }
   function pixCopiaECola(valor, txid) {
     var p = campo('00', '01') +
-      campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', C.PIX_CHAVE)) +
+      campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', C.PIX_CHAVE) + campo('02', semAcento('Passagem ' + txid, 40))) +
       campo('52', '0000') + campo('53', '986') + campo('54', Number(valor).toFixed(2)) +
       campo('58', 'BR') + campo('59', semAcento(C.PIX_NOME || 'VOO GASTRONOMICO', 25)) +
       campo('60', semAcento(C.PIX_CIDADE || 'TERESINA', 15)) +
@@ -125,7 +125,7 @@
       '<div id="pix-box" class="pix">' +
       '<p class="rotulo">Reserva <span data-c></span> • aguardando PIX</p>' +
       '<h3>Pague o PIX para garantir sua vaga</h3>' +
-      '<p>Pague <b data-v></b> pelo QR Code ou pelo PIX copia e cola. O código da sua reserva já vai junto no PIX. Enviamos tudo também para o seu e-mail.</p>' +
+      '<p>Pague <b data-v></b> pelo QR Code ou pelo PIX copia e cola. O código da sua passagem já vai na mensagem do PIX. Enviamos tudo também para o seu e-mail.</p>' +
       '<p class="aviso48">Depois do pagamento, em até 48 horas você recebe a confirmação por e-mail.</p>' +
       '<div class="pix-grid"><div class="qr" data-q></div><div>' +
       '<label for="copia">PIX copia e cola</label><textarea id="copia" readonly data-p></textarea>' +
