@@ -126,13 +126,15 @@
       '<p class="rotulo">Reserva <span data-c></span> • aguardando PIX</p>' +
       '<h3>Pague o PIX para garantir sua vaga</h3>' +
       '<p>Pague <b data-v></b> pelo QR Code ou pelo PIX copia e cola. O código da sua reserva já vai junto no PIX. Enviamos tudo também para o seu e-mail.</p>' +
-      '<p class="nota"><b>A confirmação do pagamento leva até 48 horas.</b></p>' +
+      '<p class="aviso48">Depois do pagamento, em até 48 horas você recebe a confirmação por e-mail.</p>' +
       '<div class="pix-grid"><div class="qr" data-q></div><div>' +
       '<label for="copia">PIX copia e cola</label><textarea id="copia" readonly data-p></textarea>' +
       '<button type="button" class="btn" data-copiar>Copiar código</button>' +
       '<p class="aguardando"><span class="pulso"></span> Aguardando a confirmação da equipe</p>' +
       '<p class="nota">Quando a equipe confirmar, você recebe um e-mail de pagamento confirmado. O cartão de embarque chega depois, quando seu assento for definido. Guarde o código <b data-c2></b>.</p>' +
-      '</div></div></div>';
+      '</div></div>' +
+      '<p class="aviso48">Depois do pagamento, em até 48 horas você recebe a confirmação por e-mail.</p>' +
+      '</div>';
     $('[data-c]', area).textContent = r.codigo;
     $('[data-c2]', area).textContent = r.codigo;
     $('[data-v]', area).textContent = brl(r.valor);
