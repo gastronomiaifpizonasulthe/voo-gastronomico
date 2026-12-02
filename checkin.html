@@ -281,7 +281,7 @@ input[type=password]{text-transform:none;letter-spacing:4px}
     $('#btn-aviso').textContent = avisoPronto ? 'Enviar agora para ' + n + (n === 1 ? ' pessoa' : ' pessoas') : 'Conferir envio';
   }
   function carregarAviso() {
-    return api({ acao: 'aviso', pin }).then(r => { if (r.erro) throw new Error(r.erro); mostraAviso(r); })
+    return api({ acao: 'aviso', pin }).then(r => { if (r.erro) throw new Error(r.erro); mostraAviso(r); botaoAviso(r.local ? r.faltaEnviar : 0); })
       .catch(err => mostraErro($('#erro-aviso'), err.message));
   }
   $('#av-local').addEventListener('input', () => botaoAviso(0));
@@ -297,7 +297,11 @@ input[type=password]{text-transform:none;letter-spacing:4px}
         $('#ok-aviso').textContent = r.enviados + (r.enviados === 1 ? ' e-mail enviado.' : ' e-mails enviados.');
         $('#ok-aviso').hidden = false;
         botaoAviso(0);
-      } else botaoAviso(r.faltaEnviar);
+      } else {
+        botaoAviso(r.faltaEnviar);
+        $('#ok-aviso').textContent = r.faltaEnviar ? 'Local salvo. Toque em "Enviar agora" para disparar os e-mails.' : 'Ninguém novo para receber: todos com assento já receberam este aviso.';
+        $('#ok-aviso').hidden = false;
+      }
     }).catch(err => { mostraErro($('#erro-aviso'), err.message); botaoAviso(0); })
       .finally(() => { btn.disabled = false; if (btn.textContent.endsWith('...')) botaoAviso(0); });
   });
