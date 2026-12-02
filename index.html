@@ -115,6 +115,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(211,84,0,.25);bor
 .pix-grid{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start;margin-top:16px}
 .pix-grid .qr{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:6px}.pix-grid .qr svg{display:block;width:100%;height:auto}.nota{font-size:14px;margin:8px 0 0}
 .pix textarea{height:96px;font-size:13px;margin-bottom:10px}
+.aviso48{background:var(--g);color:var(--cr);border-radius:14px;padding:16px 18px;margin:16px 0;font-family:Gelasio,Georgia,serif;font-size:24px;line-height:1.3;font-weight:700;text-align:center}
+@media(max-width:600px){.aviso48{font-size:20px}}
 .aguardando{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--g)}
 .pulso{width:12px;height:12px;border-radius:50%;background:var(--g);animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}
@@ -295,7 +297,8 @@ footer .marcas img{height:64px;width:auto}
     <label class="check"><input type="checkbox" name="consentimento" required> <span>Autorizo o uso destes dados só para a minha reserva, pagamento e check-in no Voo Gastronômico.</span></label>
     <button class="btn" id="btn-comprar" type="submit" style="width:100%;justify-content:center">Reservar e gerar PIX de <span id="btn-valor">R$ 130,00</span></button>
     <p id="aviso-form" hidden></p>
-    <p style="font-size:13px;margin:12px 0 0;color:#7A5A3C">Depois de enviar, aparecem o QR Code e o PIX copia e cola, e eles também chegam no seu e-mail. A confirmação do pagamento leva até 48 horas.</p>
+    <p style="font-size:14px;margin:12px 0 0;color:#7A5A3C">Depois de enviar, aparecem o QR Code e o PIX copia e cola, e eles também chegam no seu e-mail.</p>
+    <p class="aviso48">Depois do pagamento, em até 48 horas você recebe a confirmação por e-mail.</p>
   </form>
 </div></section>
 
