@@ -66,6 +66,9 @@ input[type=password]{text-transform:none;letter-spacing:4px}
 .chave button.ativo[data-a=nao]{background:var(--tj);border-color:var(--tj);color:#fff}
 .info{font-size:14px;margin:0 0 12px}
 .ok-msg{background:#E7F2E4;color:#2E5E2A;border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+#aviso-box h2{font-size:24px}
+#av-local{text-transform:none}
+#av-semassento{font-size:14px;margin:8px 0 0}
 #nome-busca{text-transform:none}
 #achados{list-style:none;margin:10px 0 0;padding:0}
 #achados li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}
@@ -136,6 +139,18 @@ input[type=password]{text-transform:none;letter-spacing:4px}
         <p class="ok-msg" id="ok-ajustes" hidden></p>
       </form>
     </section>
+    <section class="cartao" id="aviso-box" hidden>
+      <h2>Aviso do dia do voo</h2>
+      <p class="info">Envia por e-mail, para cada passageiro pago, o assento dele e o nome do local. Quem já recebeu o mesmo aviso não recebe de novo.</p>
+      <form id="form-aviso">
+        <div class="ajuste"><label for="av-local">Nome do local</label><input id="av-local" maxlength="120" placeholder="Ex.: Laboratório de Gastronomia" autocomplete="off" required></div>
+        <p class="info" id="av-resumo"></p>
+        <button class="btn" type="submit" id="btn-aviso">Conferir envio</button>
+        <p class="erro" id="erro-aviso" hidden></p>
+        <p class="ok-msg" id="ok-aviso" hidden></p>
+        <p id="av-semassento" hidden></p>
+      </form>
+    </section>
   </div>
 </main>
 <canvas id="canvas" hidden></canvas>
@@ -167,7 +182,9 @@ input[type=password]{text-transform:none;letter-spacing:4px}
     $('#lista-box').hidden = false;
     $('#painel').prepend($('#lista-box'));
     $('#ajustes-box').hidden = false;
+    $('#aviso-box').hidden = false;
     carregarAjustes();
+    carregarAviso();
     carregarLista();
     if (!timer) timer = setInterval(carregarLista, 20000);
   }
@@ -246,6 +263,43 @@ input[type=password]{text-transform:none;letter-spacing:4px}
       carregarLista();
     }).catch(err => mostraErro($('#erro-ajustes'), err.message))
       .finally(() => { btn.disabled = false; btn.textContent = 'Salvar'; });
+  });
+
+  /* ---------- aviso do dia do voo (super código) ---------- */
+  let avisoPronto = false;
+  function mostraAviso(r) {
+    if (r.local && !$('#av-local').value) $('#av-local').value = r.local;
+    $('#av-resumo').textContent = r.pagos + ' pagos, ' + r.comAssento + ' com assento. ' +
+      (r.faltaEnviar ? r.faltaEnviar + ' ainda vão receber este aviso.' : 'Todos com assento já receberam este aviso.');
+    const sem = $('#av-semassento');
+    sem.textContent = r.semAssento.length ? 'Sem assento (não recebem até preencher na planilha): ' + r.semAssento.join(', ') + '.' : '';
+    sem.hidden = !r.semAssento.length;
+    return r;
+  }
+  function botaoAviso(n) {
+    avisoPronto = n > 0;
+    $('#btn-aviso').textContent = avisoPronto ? 'Enviar agora para ' + n + (n === 1 ? ' pessoa' : ' pessoas') : 'Conferir envio';
+  }
+  function carregarAviso() {
+    return api({ acao: 'aviso', pin }).then(r => { if (r.erro) throw new Error(r.erro); mostraAviso(r); })
+      .catch(err => mostraErro($('#erro-aviso'), err.message));
+  }
+  $('#av-local').addEventListener('input', () => botaoAviso(0));
+  $('#form-aviso').addEventListener('submit', e => {
+    e.preventDefault();
+    mostraErro($('#erro-aviso'), ''); $('#ok-aviso').hidden = true;
+    const enviar = avisoPronto;
+    const btn = $('#btn-aviso'); btn.disabled = true; btn.textContent = enviar ? 'Enviando...' : 'Conferindo...';
+    api({ acao: 'aviso', pin, local: $('#av-local').value.trim(), enviar: enviar ? '1' : '' }).then(r => {
+      if (r.erro) throw new Error(r.erro);
+      mostraAviso(r);
+      if (enviar) {
+        $('#ok-aviso').textContent = r.enviados + (r.enviados === 1 ? ' e-mail enviado.' : ' e-mails enviados.');
+        $('#ok-aviso').hidden = false;
+        botaoAviso(0);
+      } else botaoAviso(r.faltaEnviar);
+    }).catch(err => { mostraErro($('#erro-aviso'), err.message); botaoAviso(0); })
+      .finally(() => { btn.disabled = false; if (btn.textContent.endsWith('...')) botaoAviso(0); });
   });
 
   $('#form-pin').addEventListener('submit', e => {
