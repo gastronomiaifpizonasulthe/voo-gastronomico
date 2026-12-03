@@ -47,21 +47,24 @@
   /* ---------- valor e vagas ---------- */
   var form = $('#form-reserva');
   var aviso = $('#aviso-form');
-  if (C.VALOR) { $('#preco').textContent = brl(C.VALOR); $('#btn-valor').textContent = brl(C.VALOR); }
+  // o valor vem da planilha (ajustes do check-in); o config.js só vale se o site ainda não estiver ligado ao script
+  function mostraValor(v) { $('#preco').textContent = brl(v); $('#btn-valor').textContent = brl(v); }
   function fecharVendas(msg) {
     form.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
     aviso.textContent = msg; aviso.hidden = false;
   }
   if (!URL_API) {
+    if (C.VALOR) mostraValor(C.VALOR);
     fecharVendas('As vendas ainda não abriram. Volte em breve.');
   } else {
     api({ acao: 'config' }).then(function (c) {
       if (c.erro) { fecharVendas('As vendas ainda não abriram. Volte em breve.'); return; }
-      if (c.valor) { $('#preco').textContent = brl(c.valor); $('#btn-valor').textContent = brl(c.valor); }
+      if (c.valor) mostraValor(c.valor);
       if (c.abertas === false) { $('#restantes').textContent = ''; fecharVendas('As inscrições estão fechadas no momento.'); return; }
       $('#restantes').textContent = c.restantes === 1 ? '1 lugar disponível' : c.restantes + ' lugares disponíveis';
       if (c.restantes <= 0) fecharVendas('As vagas esgotaram. Obrigado pelo interesse!');
     }).catch(function () {
+      $('#preco').textContent = '';
       aviso.textContent = 'Não foi possível consultar as vagas agora. Tente de novo em instantes.'; aviso.hidden = false;
     });
   }
